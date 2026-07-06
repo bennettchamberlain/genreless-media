@@ -1004,7 +1004,7 @@ export type AllProductsQueryResult = Array<{
   salePrice: number | null;
   description: string;
   category: string | null;
-  inStock: boolean;
+  inStock: true;
   images: Array<{
     url: string | null;
     alt: string;
