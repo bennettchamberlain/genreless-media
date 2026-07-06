@@ -13,6 +13,9 @@ interface Project {
   slug: string;
 }
 
+const GRID_TEMPLATE =
+  '[grid-template-columns:minmax(0,3fr)_minmax(0.5rem,0.5fr)_auto_minmax(0.5rem,0.5fr)_auto] md:[grid-template-columns:minmax(0,1.5fr)_minmax(0.75rem,1.5fr)_minmax(0,1fr)_minmax(0.75rem,1.5fr)_auto_minmax(0.75rem,1.5fr)_auto]';
+
 export default function ArchiveTable({ projects }: { projects: Project[] }) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [mousePos, setMousePos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -32,52 +35,78 @@ export default function ArchiveTable({ projects }: { projects: Project[] }) {
     router.push(`/project/${slug}`);
   };
 
-  // Large offset so cursor is in the upper left of the video
   const VIDEO_OFFSET_X = -30;
   const VIDEO_OFFSET_Y = -30;
+
+  const cellClass = 'min-w-0 break-words font-[Helvetica]';
 
   return (
     <div
       ref={containerRef}
-      className="relative min-h-screen bg-[#0d0d0d] overflow-hidden"
+      className="relative min-h-screen w-full bg-[#0d0d0d] overflow-hidden"
       onMouseMove={handleMouseMove}
     >
-      <div className="overflow-x-auto relative z-10 flex justify-center">
-        <table className="w-full max-w-[1600px] border-collapse" >
-          <thead>
-            <tr>
-              <th className="text-left py-10 px-4 font-[Helvetica] font-bold" style={{ color: '#ffffff' }}>Project</th>
-              <th className="hidden md:table-cell text-left py-10 px-4 font-[Helvetica] font-bold" style={{ color: '#ffffff' }}>Client</th>
-              <th className="text-left py-10 px-4 font-[Helvetica] font-bold" style={{ color: '#ffffff' }}>Year</th>
-              <th className="text-left py-10 px-4 font-[Helvetica] font-bold" style={{ color: '#ffffff' }}>Type</th>
-            </tr>
-          </thead>
-          <tbody>
-            {projects.map((project, index) => (
-              <tr
-                key={index}
-                className="group cursor-pointer transition-colors"
-                style={{ 
-                  transition: 'color 0.0s',
-                  textDecoration: hoveredIdx === index ? 'underline 1px solid white' : 'none'
-                }}
-                onMouseEnter={() => setHoveredIdx(index)}
-                onMouseLeave={() => setHoveredIdx(null)}
-                onClick={() => handleRowClick(project.slug)}
-              >
-                <td className="py-2 px-4 font-[Helvetica]" style={{ color: '#ffffff' }}>
-                  {project.title}
-                </td>
-                <td className="hidden md:table-cell py-2 px-4 font-[Helvetica]" style={{ color: '#ffffff' }}>{project.client || '-'}</td>
-                <td className="py-2 px-4 font-[Helvetica]" style={{ color: '#ffffff' }}>{project.date ? new Date(project.date).getFullYear() : '-'}</td>
-                <td className="py-2 px-4 font-[Helvetica]" style={{ color: '#ffffff' }}>{project.format || '-'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className={`relative z-10 grid w-full px-4 md:px-16 lg:px-24 ${GRID_TEMPLATE}`}>
+        {/* Header */}
+        <div className={`${cellClass} py-10 font-bold`} style={{ color: '#ffffff' }}>
+          Project
+        </div>
+        <div aria-hidden="true" className="min-w-0" />
+        <div className={`${cellClass} hidden py-10 font-bold md:block`} style={{ color: '#ffffff' }}>
+          Client
+        </div>
+        <div aria-hidden="true" className="hidden min-w-0 md:block" />
+        <div className={`${cellClass} py-10 text-left font-bold`} style={{ color: '#ffffff' }}>
+          Year
+        </div>
+        <div aria-hidden="true" className="min-w-0" />
+        <div className={`${cellClass} py-10 text-left font-bold`} style={{ color: '#ffffff' }}>
+          Type
+        </div>
+
+        {projects.map((project, index) => {
+          const isHovered = hoveredIdx === index;
+          const rowStyle = {
+            color: '#ffffff',
+            textDecoration: isHovered ? ('underline 1px solid white' as const) : ('none' as const),
+          };
+
+          return (
+            <div
+              key={project.slug}
+              className="contents cursor-pointer"
+              onMouseEnter={() => setHoveredIdx(index)}
+              onMouseLeave={() => setHoveredIdx(null)}
+              onClick={() => handleRowClick(project.slug)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleRowClick(project.slug);
+                }
+              }}
+            >
+              <div className={`${cellClass} py-2`} style={rowStyle}>
+                {project.title}
+              </div>
+              <div aria-hidden="true" className="min-w-0" />
+              <div className={`${cellClass} hidden py-2 md:block`} style={rowStyle}>
+                {project.client || '-'}
+              </div>
+              <div aria-hidden="true" className="hidden min-w-0 md:block" />
+              <div className={`${cellClass} py-2 text-left`} style={rowStyle}>
+                {project.date ? new Date(project.date).getFullYear() : '-'}
+              </div>
+              <div aria-hidden="true" className="min-w-0" />
+              <div className={`${cellClass} py-2 text-left`} style={rowStyle}>
+                {project.format || '-'}
+              </div>
+            </div>
+          );
+        })}
       </div>
 
-      {/* Hover Video */}
       {hoveredIdx !== null && projects[hoveredIdx]?.coverHover && (
         <video
           src={projects[hoveredIdx].coverHover}
@@ -99,4 +128,4 @@ export default function ArchiveTable({ projects }: { projects: Project[] }) {
       )}
     </div>
   );
-} 
+}

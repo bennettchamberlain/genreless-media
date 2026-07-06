@@ -17,10 +17,17 @@ interface LogoMarqueeProps {
 
 export default function LogoMarquee({ logos, backgroundColor = "#0d0d0d" }: LogoMarqueeProps) {
   const [needsMarquee, setNeedsMarquee] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+
     const checkIfMarqueeNeeded = () => {
       if (containerRef.current && contentRef.current) {
         const containerWidth = containerRef.current.offsetWidth;
@@ -33,7 +40,9 @@ export default function LogoMarquee({ logos, backgroundColor = "#0d0d0d" }: Logo
     window.addEventListener('resize', checkIfMarqueeNeeded);
     
     return () => window.removeEventListener('resize', checkIfMarqueeNeeded);
-  }, [logos]);
+  }, [logos, mounted]);
+
+  const marqueeActive = mounted && needsMarquee;
 
   if (!logos || logos.length === 0) {
     return null;
@@ -49,13 +58,13 @@ export default function LogoMarquee({ logos, backgroundColor = "#0d0d0d" }: Logo
           <div 
             ref={contentRef}
             className={`flex items-center gap-8 md:gap-12 ${
-              needsMarquee 
+              marqueeActive
                 ? 'animate-marquee whitespace-nowrap' 
                 : 'justify-center flex-wrap'
             }`}
           >
             {/* Duplicate logos for seamless marquee */}
-            {needsMarquee && (
+            {marqueeActive && (
               <>
                 {logos.filter(logo => logo.imageUrl).map((logo) => (
                   <div

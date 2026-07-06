@@ -2,10 +2,10 @@ import Footer from "@/app/components/Footer";
 import InfoHeader from "../components/InfoHeader";
 import LogoMarquee from "../components/LogoMarquee";
 import { allLogosQuery } from '@/sanity/lib/queries';
-import { client } from '@/sanity/lib/client';
+import { sanityFetch } from '@/sanity/lib/live';
 
 export default async function InfoPage() {
-  const logos = await client.fetch(allLogosQuery);
+  const { data: logos } = await sanityFetch({ query: allLogosQuery });
   return (
     <div className="flex flex-col min-h-screen bg-[#dadad6]">
       <InfoHeader />

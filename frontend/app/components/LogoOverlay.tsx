@@ -1,37 +1,31 @@
 'use client';
+
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState, useEffect } from "react";
 
 export default function LogoOverlay() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkScreenSize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    checkScreenSize();
-    window.addEventListener('resize', checkScreenSize);
-    
-    return () => window.removeEventListener('resize', checkScreenSize);
-  }, []);
-
   return (
-    <div
-      className="fixed top-5 left-4 z-60 h-8 w-16 md:w-50"
-    >
-      <Link href="/">
+    <div className="fixed top-5 left-4 z-[200] h-10 w-16 md:h-12 md:w-50">
+      <Link href="/" className="relative block h-full w-full">
         <Image
-          src={isMobile ? "/images/genrelogo_small.png" : "/images/g.M_logo.png"}
+          src="/images/genrelogo_small.png"
           alt="G.M Logo"
           fill
           sizes="(max-width: 768px) 64px, 200px"
-          className="object-contain select-none brightness-0 cursor-pointer"
+          className="object-contain select-none brightness-0 cursor-pointer md:hidden"
+          priority
+          draggable={false}
+        />
+        <Image
+          src="/images/g.M_logo.png"
+          alt="G.M Logo"
+          fill
+          sizes="(max-width: 768px) 64px, 200px"
+          className="object-contain select-none brightness-0 cursor-pointer hidden md:block"
           priority
           draggable={false}
         />
       </Link>
     </div>
   );
-} 
+}

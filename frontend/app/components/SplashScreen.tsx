@@ -1,14 +1,17 @@
 'use client';
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, FormEvent } from 'react';
 
 const manifestoText = `we create timeless art that uplifts and sustains. we're deeply curious, rough around the edges, and united in our pursuit for meaningful connection`;
 const roughText = 'rough around the edges';
 const dots = '...';
+const SITE_PASSWORD = 'Abcde12345';
 
 export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
   const [displayed, setDisplayed] = useState('');
-  const [showButton, setShowButton] = useState(false);
+  const [showPasswordField, setShowPasswordField] = useState(false);
+  const [password, setPassword] = useState('');
+  const [passwordError, setPasswordError] = useState(false);
   const [isTyping, setIsTyping] = useState(true);
   const [showCursor, setShowCursor] = useState(true);
   const [isDotsComplete, setIsDotsComplete] = useState(false);
@@ -54,7 +57,7 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
       setIsTyping(false);
       setShowCursor(true); // Keep cursor blinking
       setIsDotsComplete(false); // Start dots animation
-      setShowButton(true); // Show button immediately
+      setShowPasswordField(true);
       
       // Restart cursor blinking
       cursorIntervalRef.current = setInterval(() => {
@@ -75,7 +78,7 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
     indexRef.current = 0;
     dotRef.current = 0;
     setDisplayed('');
-    setShowButton(false);
+    setShowPasswordField(false);
     setIsTyping(true);
     setShowCursor(true);
     setIsDotsComplete(false);
@@ -137,7 +140,7 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
         setIsTyping(false);
         setIsDotsComplete(true);
         animationTimeoutRef.current = setTimeout(() => {
-          setShowButton(true);
+          setShowPasswordField(true);
         }, 400);
       }
     }
@@ -199,6 +202,15 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
     );
   }
 
+  function handlePasswordSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (password === SITE_PASSWORD) {
+      onFinish();
+    } else {
+      setPasswordError(true);
+    }
+  }
+
   return (
     <div 
       className="fixed inset-0 z-50 flex flex-col items-center justify-start bg-[#dadad6] pt-16 sm:pt-32 cursor-pointer" 
@@ -211,16 +223,34 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
           {renderText()}
         </span>
       </div>
-      {showButton && (
-        <div className="absolute inset-0 flex items-center justify-center mt-50 sm:mt-0 md:mt-0 lg:mt-40 xl:mt-50">
-          <button
-            className="text-5xl underline underline-offset-4 text-black transition-opacity duration-500 hover:text-[#fe2e2e] cursor-pointer"
-            style={{ opacity: showButton ? 1 : 0 }}
-            // onClick={onFinish}
+      {showPasswordField && (
+        <div
+          className="absolute inset-0 flex items-center justify-center mt-50 sm:mt-0 md:mt-0 lg:mt-40 xl:mt-50"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <form
+            onSubmit={handlePasswordSubmit}
+            className="flex flex-col items-center gap-3 transition-opacity duration-500"
+            style={{ opacity: showPasswordField ? 1 : 0 }}
           >
-            COMING SOON
-            {/* ENTER SITE */}
-          </button>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setPasswordError(false);
+              }}
+              placeholder="password"
+              autoFocus
+              className="bg-transparent border-b border-black text-black text-xl sm:text-2xl text-center outline-none placeholder:text-black/40 w-48 sm:w-56"
+              style={{ fontFamily: 'Helvetica' }}
+            />
+            {passwordError && (
+              <p className="text-sm text-[#fe2e2e]" style={{ fontFamily: 'Helvetica' }}>
+                incorrect password
+              </p>
+            )}
+          </form>
         </div>
       )}
     </div>

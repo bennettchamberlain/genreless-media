@@ -1,39 +1,32 @@
 'use client';
+
 import React, { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 
 const SplashScreen = dynamic(() => import('./SplashScreen'), { ssr: false });
 
 export default function ClientSplashWrapper({ children }: { children: React.ReactNode }) {
+  const [ready, setReady] = useState(false);
   const [showSplash, setShowSplash] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const hasSeenSplash = sessionStorage.getItem('hasSeenSplash');
-    setShowSplash(hasSeenSplash !== 'true');
-    setIsLoading(false);
+    setShowSplash(sessionStorage.getItem('siteAccessGranted') !== 'true');
+    setReady(true);
   }, []);
 
   const handleFinishSplash = () => {
     setShowSplash(false);
-    sessionStorage.setItem('hasSeenSplash', 'true');
+    sessionStorage.setItem('siteAccessGranted', 'true');
   };
 
-  if (isLoading) {
+  // Keep server and first client render identical (null) until sessionStorage is read.
+  if (!ready) {
     return null;
   }
 
   if (showSplash) {
-    return (
-      <>
-        {/* Render children in background for preloading */}
-        <div style={{ position: 'absolute', opacity: 0, pointerEvents: 'none', zIndex: 0 }}>
-          {children}
-        </div>
-        <SplashScreen onFinish={handleFinishSplash} />
-      </>
-    );
+    return <SplashScreen onFinish={handleFinishSplash} />;
   }
 
   return <>{children}</>;
-} 
+}

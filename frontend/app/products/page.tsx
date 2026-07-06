@@ -1,11 +1,11 @@
-import { client } from '../../sanity/lib/client';
+import { sanityFetch } from '../../sanity/lib/live';
 import { allProductsQuery } from '../../sanity/lib/queries';
 import ProductCard from '../components/ProductCard';
 import Footer from '../components/Footer';
 import ShopHeader from '../components/ShopHeader';
 
 export default async function ProductsPage() {
-  const products = await client.fetch(allProductsQuery);
+  const { data: products } = await sanityFetch({ query: allProductsQuery });
 
   return (
     <>
@@ -24,7 +24,7 @@ export default async function ProductsPage() {
             </div>
 
             {/* Products Grid */}
-            {products.length > 0 ? (
+            {products && products.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {products.map((product: any) => (
                   <ProductCard key={product._id} product={product} />

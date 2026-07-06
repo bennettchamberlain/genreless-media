@@ -12,7 +12,6 @@ import { sanityFetch } from "@/sanity/lib/live";
 import HomePosts from "./components/home_posts";
 import ProjectsGridContainer from "./components/projects_grid_container";
 import ClientSplashWrapper from "./components/ClientSplashWrapper";
-import Header from "./components/Header";
 import Footer from "./components/Footer";
 
 export default async function Page() {
@@ -26,7 +25,6 @@ export default async function Page() {
 
   return (
     <>
-    <Header />
     <ClientSplashWrapper>
       <Hero />
       {/* Manifesto /> */}

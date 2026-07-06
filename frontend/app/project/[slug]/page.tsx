@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { client } from '@/sanity/lib/client'
+import { sanityFetch } from '@/sanity/lib/live';
 import { projectQuery, allProjectSlugsQuery } from '@/sanity/lib/queries'
 import ProjectPageContent from './ProjectPageContent'
 import ArchiveHeader from '@/app/archive/components/archiveHeader'
@@ -44,11 +44,12 @@ interface Props {
 }
 
 async function getProject(slug: string): Promise<Project | null> {
-  return client.fetch(projectQuery, { slug })
+  const { data } = await sanityFetch({ query: projectQuery, params: { slug } })
+  return data
 }
 
 async function getAllProjectSlugs(): Promise<string[]> {
-  const slugs = await client.fetch(allProjectSlugsQuery)
+  const { data: slugs } = await sanityFetch({ query: allProjectSlugsQuery })
   return slugs.map((item: { slug: string }) => item.slug)
 }
 
