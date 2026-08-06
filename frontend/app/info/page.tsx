@@ -1,11 +1,11 @@
 import Footer from "@/app/components/Footer";
 import InfoHeader from "../components/InfoHeader";
-import LogoMarquee from "../components/LogoMarquee";
-import { allLogosQuery } from '@/sanity/lib/queries';
-import { sanityFetch } from '@/sanity/lib/live';
+// import LogoMarquee from "../components/LogoMarquee";
+// import { allLogosQuery } from '@/sanity/lib/queries';
+// import { sanityFetch } from '@/sanity/lib/live';
 
 export default async function InfoPage() {
-  const { data: logos } = await sanityFetch({ query: allLogosQuery });
+  // const { data: logos } = await sanityFetch({ query: allLogosQuery });
   return (
     <div className="flex flex-col min-h-screen bg-[#dadad6]">
       <InfoHeader />
@@ -17,6 +17,7 @@ export default async function InfoPage() {
             You can reach us via <a href="mailto:studio@genreless.media" className="underline hover:text-[#fe2e2e] transition-colors duration-200">email</a>, and find us on <a href="https://www.are.na/genreless-media" className="underline hover:text-[#fe2e2e] transition-colors duration-200" target="_blank" rel="noopener noreferrer">are.na</a>, <a href="https://substack.com/@genrelessmedia" className="underline hover:text-[#fe2e2e] transition-colors duration-200" target="_blank" rel="noopener noreferrer">substack</a>, and <a href="https://www.youtube.com/@genrelessmedia" className="underline hover:text-[#fe2e2e] transition-colors duration-200" target="_blank" rel="noopener noreferrer">youtube</a>.
           </div>
         </main>
+        {/* Partners carousel — temporarily disabled
         <div className="w-full bg-[#dadad6] pt-8 pb-4">
           <div className="max-w-6xl mx-auto px-4">
             <h3 className="text-xl font-[Helvetica] text-[#1a21a5] text-left">
@@ -25,6 +26,7 @@ export default async function InfoPage() {
           </div>
         </div>
         <LogoMarquee logos={logos || []} backgroundColor="#dadad6" />
+        */}
         <div className="border-t-1 border-[#575757]"></div>
         <Footer backgroundColor="#1a21a5" textColor="white" />
       </div>

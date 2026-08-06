@@ -73,3 +73,30 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Shop: surreal utilities */
+@keyframes shop-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.shop-marquee {
+  animation: shop-marquee 30s linear infinite;
+}
+
+@keyframes shop-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.shop-spin-slow {
+  animation: shop-spin-slow 14s linear infinite;
+}
+
+.shop-hard-shadow {
+  box-shadow: 8px 8px 0 0 #0b0b0b;
+}
+
+.shop-hard-shadow-red {
+  box-shadow: 8px 8px 0 0 #fe2e2e;
+}

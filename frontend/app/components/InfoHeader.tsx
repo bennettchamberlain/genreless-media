@@ -29,7 +29,7 @@ const InfoHeader = () => {
             alt="g.M Logo"
             fill
             sizes="(max-width: 768px) 64px, 200px"
-            className="hidden object-contain select-none object-left md:block"
+            className="hidden object-contain select-none object-left md:block brightness-0"
             priority
             draggable={false}
           />

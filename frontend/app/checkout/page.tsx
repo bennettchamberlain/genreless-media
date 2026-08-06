@@ -65,16 +65,19 @@ export default function CheckoutPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#dadad6] pt-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-4 font-['Helvetica']">
+      <div className="min-h-screen bg-[#dadad6] pt-20 font-['Helvetica']">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="text-center border-2 border-[#fe2e2e] shop-hard-shadow-red bg-[#f2f2ee] py-16 px-6 -rotate-[0.5deg]">
+            <p className="text-[10px] tracking-[0.4em] uppercase text-[#fe2e2e] mb-3">
+              Something Went Sideways
+            </p>
+            <h1 className="text-5xl font-bold uppercase text-black mb-4">
               Checkout Error
             </h1>
-            <p className="text-lg text-red-600 mb-8">{error}</p>
+            <p className="text-black/70 italic mb-10">{error}</p>
             <a
               href="/cart"
-              className="inline-block bg-black text-white px-6 py-3 rounded-md font-medium hover:bg-gray-800 transition-colors"
+              className="inline-block bg-black text-[#dadad6] px-8 py-3 border-2 border-black uppercase tracking-[0.25em] text-sm hover:bg-[#fe2e2e] hover:border-[#fe2e2e] hover:text-white transition-colors"
             >
               Return to Cart
             </a>
@@ -86,16 +89,19 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#dadad6] pt-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4 font-['Helvetica']">
-            Redirecting to Checkout...
-          </h1>
-          <p className="text-lg text-gray-600 mb-8">
-            Please wait while we redirect you to our secure checkout.
+    <div className="min-h-screen bg-[#dadad6] pt-20 font-['Helvetica']">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="text-center py-16">
+          <p className="text-[10px] tracking-[0.4em] uppercase text-black/50 mb-3">
+            The Threshold
           </p>
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black mx-auto"></div>
+          <h1 className="text-5xl font-bold uppercase text-black mb-4 -rotate-1">
+            Crossing Over…
+          </h1>
+          <p className="text-black/60 italic mb-12">
+            hold still. we are ferrying you to the secure checkout.
+          </p>
+          <div className="shop-spin-slow h-12 w-12 border-2 border-black bg-[#fe2e2e] mx-auto shop-hard-shadow"></div>
         </div>
       </div>
       <Footer />
