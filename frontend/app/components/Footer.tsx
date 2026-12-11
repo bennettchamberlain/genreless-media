@@ -23,7 +23,7 @@ export default function Footer({
             {/* Logo - hidden on mobile, shown on desktop */}
             <div className="hidden lg:flex items-center lg:items-end w-full justify-center lg:justify-start">
               <div className="relative w-[208px] h-[110px]">
-                <Image src="/images/g.M_logo.png" alt="g.M logo" fill className="object-contain" />
+                <Image src="/images/g.M_logo.webp" alt="g.M logo" fill className="object-contain" unoptimized />
               </div>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function Footer({
       {/* Mobile Logo - shown at bottom on mobile only */}
       <div className="flex lg:hidden justify-start items-center px-4">
         <div className="relative w-32 h-16">
-          <Image src="/images/g.M_logo.png" alt="g.M logo" fill className="object-contain" />
+          <Image src="/images/g.M_logo.webp" alt="g.M logo" fill className="object-contain" unoptimized />
         </div>
       </div>
     </footer>
